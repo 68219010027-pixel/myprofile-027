@@ -173,6 +173,22 @@ h1 span {
     border-top: 1px solid var(--color-border);
 }
 
+.welcome-section,
+.estimator-section {
+    border-top: 1px solid var(--color-border);
+}
+
+.welcome-section p:not(.eyebrow),
+.estimator-section > p:not(.eyebrow) {
+    color: var(--color-muted);
+}
+
+.estimator-section > p:last-child {
+    margin-bottom: 0;
+    color: var(--color-ink);
+    font-weight: 600;
+}
+
 .about-section > p:not(.eyebrow) {
     max-width: 700px;
     color: var(--color-muted);
