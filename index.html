@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,12 +11,21 @@
     <header class="site-header">
         <nav class="navigation" aria-label="เมนูหลัก">
             <a class="brand" href="#home">My Portfolio</a>
-            <ul class="navigation-links">
-                <li><a href="#about">เกี่ยวกับฉัน</a></li>
-                <li><a href="#skills">ทักษะ</a></li>
-                <li><a href="#projects">ผลงาน</a></li>
-                <li><a href="#estimator">ประมาณราคา</a></li>
-            </ul>
+            <div class="nav-right">
+                <ul class="navigation-links">
+                    <li><a href="#about">เกี่ยวกับฉัน</a></li>
+                    <li><a href="#skills">ทักษะ</a></li>
+                    <li><a href="#projects">ผลงาน</a></li>
+                    <li><a href="#estimator">ประมาณราคา</a></li>
+                    <li><a href="#contact">ติดต่อฉัน</a></li>
+                </ul>
+                <!-- 03 Dark Mode Toggle Button -->
+                <button id="themeToggle" class="theme-toggle" type="button" aria-label="สลับโหมดมืดและโหมดสว่าง" title="สลับโหมดมืด/โหมดสว่าง">
+                    <span class="theme-icon light-icon" aria-hidden="true">☀️</span>
+                    <span class="theme-icon dark-icon" aria-hidden="true">🌙</span>
+                    <span class="theme-text" id="themeText">โหมดมืด</span>
+                </button>
+            </div>
         </nav>
     </header>
 
@@ -28,7 +37,10 @@
                 <p class="hero-description">
                     นักเรียนที่สนใจการพัฒนาเว็บไซต์และกำลังเรียนรู้การสร้างประสบการณ์ดิจิทัลที่ดี
                 </p>
-                <a class="button" href="#projects">ดูผลงานของฉัน</a>
+                <div class="hero-actions">
+                    <a class="button" href="#projects">ดูผลงานของฉัน</a>
+                    <a class="button button-secondary" href="#contact">ติดต่อฉัน</a>
+                </div>
             </div>
             <img class="profile-image" src="imges/68219010027.jpg" alt="รูปโปรไฟล์ของชยพล อุ่นพิชัย">
         </section>
@@ -63,27 +75,212 @@
         <section class="content-section projects-section" id="projects" aria-labelledby="projects-title">
             <p class="eyebrow">A SELECTION OF MY WORK</p>
             <h2 id="projects-title">Projects</h2>
-            <article class="project-card">
-                <p class="project-label">โปรเจกต์แนะนำตัว</p>
-                <h3>My Developer Portfolio</h3>
-                <p>
-                    เว็บไซต์แนะนำตัวที่รวบรวมข้อมูลส่วนตัว ทักษะที่สนใจ และผลงาน
-                    สร้างด้วย HTML และ CSS เพื่อฝึกการจัดโครงสร้างและตกแต่งหน้าเว็บ
-                </p>
-                <div class="project-tags" aria-label="เทคโนโลยีที่ใช้">
-                    <span>HTML</span>
-                    <span>CSS</span>
+
+            <!-- 01 Project Filter - หมวดหมู่ผลงาน -->
+            <div class="project-filter-container" role="region" aria-label="หมวดหมู่ผลงาน">
+                <span class="filter-label">หมวดหมู่:</span>
+                <div class="project-filter-buttons" role="tablist">
+                    <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">ทั้งหมด</button>
+                    <button type="button" class="filter-btn" data-filter="web-design" role="tab" aria-selected="false">Web Design</button>
+                    <button type="button" class="filter-btn" data-filter="web-app" role="tab" aria-selected="false">Web Application</button>
+                    <button type="button" class="filter-btn" data-filter="frontend" role="tab" aria-selected="false">Frontend Tools</button>
                 </div>
-            </article>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Project 1 (ผลงานเดิมคงไว้ 100% พร้อมเสริมปุ่มดูรายละเอียด) -->
+                <article class="project-card" data-category="web-design" data-project-id="portfolio">
+                    <div class="project-card-header">
+                        <span class="project-category-badge">Web Design</span>
+                        <p class="project-label">โปรเจกต์แนะนำตัว</p>
+                    </div>
+                    <h3>My Developer Portfolio</h3>
+                    <p>
+                        เว็บไซต์แนะนำตัวที่รวบรวมข้อมูลส่วนตัว ทักษะที่สนใจ และผลงาน
+                        สร้างด้วย HTML และ CSS เพื่อฝึกการจัดโครงสร้างและตกแต่งหน้าเว็บ
+                    </p>
+                    <div class="project-tags" aria-label="เทคโนโลยีที่ใช้">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <!-- 04 Project Details Button -->
+                    <div class="project-actions">
+                        <button type="button" class="button button-outline view-details-btn" data-project-id="portfolio">
+                            ดูรายละเอียดผลงาน &rarr;
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 2: Student GPA Calculator -->
+                <article class="project-card" data-category="web-app" data-project-id="gpa-calc">
+                    <div class="project-card-header">
+                        <span class="project-category-badge">Web Application</span>
+                        <p class="project-label">ระบบคำนวณและประมวลผล</p>
+                    </div>
+                    <h3>Student GPA Calculator</h3>
+                    <p>
+                        เว็บแอปพลิเคชันคำนวณเกรดเฉลี่ยสะสมของนักเรียน พร้อมระบบตัดเกรดอัตโนมัติ
+                        และประเมินผลการเรียนแบบเรียลไทม์ผ่าน JavaScript
+                    </p>
+                    <div class="project-tags" aria-label="เทคโนโลยีที่ใช้">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <!-- 04 Project Details Button -->
+                    <div class="project-actions">
+                        <button type="button" class="button button-outline view-details-btn" data-project-id="gpa-calc">
+                            ดูรายละเอียดผลงาน &rarr;
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 3: E-Commerce Product Showcase -->
+                <article class="project-card" data-category="web-design" data-project-id="ecommerce">
+                    <div class="project-card-header">
+                        <span class="project-category-badge">Web Design</span>
+                        <p class="project-label">ร้านค้าออนไลน์จำลอง</p>
+                    </div>
+                    <h3>E-Commerce Product Showcase</h3>
+                    <p>
+                        หน้าเว็บแสดงรายการสินค้า พร้อมระบบตะกร้าสินค้า ตัวกรองราคา
+                        และการจัดวางเลย์เอาต์ด้วย CSS Grid ที่ตอบสนองทุกขนาดหน้าจอ
+                    </p>
+                    <div class="project-tags" aria-label="เทคโนโลยีที่ใช้">
+                        <span>HTML5</span>
+                        <span>CSS Grid</span>
+                        <span>Responsive</span>
+                    </div>
+                    <!-- 04 Project Details Button -->
+                    <div class="project-actions">
+                        <button type="button" class="button button-outline view-details-btn" data-project-id="ecommerce">
+                            ดูรายละเอียดผลงาน &rarr;
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 4: Interactive Task & Todo Board -->
+                <article class="project-card" data-category="frontend" data-project-id="task-board">
+                    <div class="project-card-header">
+                        <span class="project-category-badge">Frontend Tools</span>
+                        <p class="project-label">เครื่องมือจัดการงาน</p>
+                    </div>
+                    <h3>Interactive Task & Todo Board</h3>
+                    <p>
+                        เว็บแอปพลิเคชันบันทึกและจัดการงานประจำวัน พร้อมบันทึกข้อมูลใน Web Storage
+                        คัดกรองสถานะงาน และลบหรือทำเครื่องหมายเสร็จสิ้นได้ทันที
+                    </p>
+                    <div class="project-tags" aria-label="เทคโนโลยีที่ใช้">
+                        <span>JavaScript</span>
+                        <span>LocalStorage</span>
+                        <span>DOM API</span>
+                    </div>
+                    <!-- 04 Project Details Button -->
+                    <div class="project-actions">
+                        <button type="button" class="button button-outline view-details-btn" data-project-id="task-board">
+                            ดูรายละเอียดผลงาน &rarr;
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <p id="noProjectsMessage" class="no-projects-message" style="display: none;">
+                ไม่พบผลงานในหมวดหมู่นี้
+            </p>
         </section>
 
+        <!-- Estimator Section (รักษาฟังก์ชันเดิม พร้อมเพิ่มตัวคำนวณราคาแบบอินเทอร์แอคทีฟ) -->
         <section class="content-section estimator-section" id="estimator" aria-labelledby="estimator-title">
             <p class="eyebrow">WEBSITE COST ESTIMATOR</p>
             <h2 id="estimator-title">ประมาณค่าบริการพัฒนาเว็บไซต์</h2>
             <p>ค่าพัฒนาเว็บไซต์หน้าละ 500 บาท</p>
             <p id="estimateResult" aria-live="polite">ระบบจะแสดงผลการประมาณราคาที่นี่</p>
+
+            <div class="estimator-calculator-box">
+                <label for="interactivePageInput" class="calculator-label">คำนวณราคาใหม่ได้ทันที:</label>
+                <div class="calculator-input-row">
+                    <input type="number" id="interactivePageInput" min="1" max="100" placeholder="ใส่จำนวนหน้าที่ต้องการ (เช่น 3)" aria-label="จำนวนหน้าที่ต้องการพัฒนา">
+                    <button type="button" id="interactiveCalculateBtn" class="button">คำนวณราคา</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 Contact Form - แบบฟอร์มติดต่อพร้อมตรวจสอบข้อมูล -->
+        <section class="content-section contact-section" id="contact" aria-labelledby="contact-title">
+            <p class="eyebrow">GET IN TOUCH</p>
+            <h2 id="contact-title">ติดต่อฉัน</h2>
+            <p class="contact-subtitle">
+                หากคุณมีข้อสงสัย ต้องการร่วมงาน หรือต้องการสอบถามข้อมูลเพิ่มเติม สามารถกรอกแบบฟอร์มด้านล่างได้เลยครับ
+            </p>
+
+            <form id="contactForm" class="contact-form" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contactName">ชื่อ-นามสกุล <span class="required-star">*</span></label>
+                        <input type="text" id="contactName" name="name" placeholder="เช่น สมชาย ใจดี" required autocomplete="name">
+                        <span class="field-error" id="nameError" aria-live="polite"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">อีเมล <span class="required-star">*</span></label>
+                        <input type="email" id="contactEmail" name="email" placeholder="เช่น somchai@example.com" required autocomplete="email">
+                        <span class="field-error" id="emailError" aria-live="polite"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactSubject">หัวข้อติดต่อ</label>
+                    <input type="text" id="contactSubject" name="subject" placeholder="เช่น ปรึกษาการออกแบบเว็บไซต์">
+                    <span class="field-error" id="subjectError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactMessage">ข้อความ <span class="required-star">*</span></label>
+                    <textarea id="contactMessage" name="message" rows="5" placeholder="พิมพ์ข้อความของคุณที่นี่..." required></textarea>
+                    <span class="field-error" id="messageError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="contactSubmitBtn" class="button button-submit">
+                        <span class="btn-text">ส่งข้อความ</span>
+                    </button>
+                </div>
+
+                <!-- แจ้งเตือนสถานะการส่งข้อความ -->
+                <div id="contactFormAlert" class="form-alert" role="alert" style="display: none;"></div>
+            </form>
         </section>
     </main>
+
+    <!-- 04 Project Details Modal - หน้าต่างแสดงรายละเอียดผลงาน -->
+    <div id="projectModal" class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-container">
+            <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="ปิดหน้าต่างรายละเอียด">&times;</button>
+            <div class="modal-body">
+                <div class="modal-preview-graphic" id="modalGraphic">
+                    <!-- แสดงภาพประกอบหรือเวกเตอร์จำลองของโปรเจกต์ -->
+                </div>
+                <div class="modal-content-details">
+                    <span class="modal-badge" id="modalCategory">Web Design</span>
+                    <h3 id="modalTitle">ชื่อผลงาน</h3>
+                    <div class="modal-tags" id="modalTags" aria-label="เทคโนโลยีที่ใช้ในโปรเจกต์"></div>
+                    <div class="modal-description-wrapper">
+                        <h4>รายละเอียดผลงาน</h4>
+                        <p id="modalDescription">คำอธิบายผลงาน</p>
+                    </div>
+                    <div class="modal-features-wrapper">
+                        <h4>จุดเด่นและฟังก์ชันการทำงาน</h4>
+                        <ul id="modalFeatures" class="modal-features-list"></ul>
+                    </div>
+                    <div class="modal-footer-actions">
+                        <button type="button" class="button" id="modalCloseFooterBtn">ปิดหน้าต่าง</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <footer class="site-footer">
         <p>© 2026 ชยพล อุ่นพิชัย · สร้างด้วยความตั้งใจ</p>
