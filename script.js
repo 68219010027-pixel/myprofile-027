@@ -23,18 +23,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const welcomeMessage = document.getElementById('welcomeMessage');
     const estimateResult = document.getElementById('estimateResult');
 
-    // เรียกฟังก์ชันถามชื่อและจำนวนหน้าเว็บแบบเดิม
-    const visitorName = ask('กรุณากรอกชื่อของคุณ');
-    const welcomeName = visitorName?.trim() || 'ผู้เยี่ยมชม';
-
-    if (welcomeMessage) {
+    // เรียกฟังก์ชันถามชื่อและจำนวนหน้าเว็บแบบเดิม (ทำงานเฉพาะหน้าหลักที่มี element รองรับ)
+    if (welcomeMessage && estimateResult) {
+        const visitorName = ask('กรุณากรอกชื่อของคุณ');
+        const welcomeName = visitorName?.trim() || 'ผู้เยี่ยมชม';
         welcomeMessage.textContent = `ยินดีต้อนรับคุณ ${welcomeName} เข้าสู่เว็บไซต์ Portfolio ของฉัน`;
-    }
 
-    const pageInput = ask('คุณต้องการให้พัฒนาเว็บไซต์จำนวนกี่หน้า?');
-    const pageCount = Number(pageInput);
+        const pageInput = ask('คุณต้องการให้พัฒนาเว็บไซต์จำนวนกี่หน้า?');
+        const pageCount = Number(pageInput);
 
-    if (estimateResult) {
         if (pageInput === null) {
             estimateResult.textContent = 'ยกเลิกการประมาณค่าบริการ';
         } else if (Number.isInteger(pageCount) && pageCount > 0) {
@@ -443,4 +440,83 @@ document.addEventListener('DOMContentLoaded', () => {
             closeModal();
         }
     });
+
+    // =========================================================================
+    // 05 Register Form – หน้าแบบฟอร์มสมัครสมาชิก (Register Page)
+    // =========================================================================
+    const registerForm = document.getElementById('registerForm');
+    const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+    const regPasswordInput = document.getElementById('regPassword');
+    const registerFormAlert = document.getElementById('registerFormAlert');
+    const registerSummary = document.getElementById('registerSummary');
+
+    if (togglePasswordBtn && regPasswordInput) {
+        togglePasswordBtn.addEventListener('click', () => {
+            const isHidden = regPasswordInput.type === 'password';
+            regPasswordInput.type = isHidden ? 'text' : 'password';
+            togglePasswordBtn.textContent = isHidden ? 'ซ่อน' : 'แสดง';
+        });
+    }
+
+    if (registerForm) {
+        const escapeHtml = (str) => String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const fullName = document.getElementById('regFullName')?.value.trim() || '';
+            const email = document.getElementById('regEmail')?.value.trim() || '';
+            const phone = document.getElementById('regPhone')?.value.trim() || '';
+            const birthdate = document.getElementById('regBirthdate')?.value || '';
+            const education = document.getElementById('regEducation')?.value || '';
+            const genderEl = registerForm.querySelector('input[name="gender"]:checked');
+            const gender = genderEl ? genderEl.value : '-';
+            const checkedHobbies = Array.from(
+                registerForm.querySelectorAll('input[name="hobbies"]:checked')
+            ).map(cb => cb.value);
+
+            if (registerFormAlert) {
+                registerFormAlert.className = 'form-alert alert-success';
+                registerFormAlert.innerHTML = `✅ <strong>สมัครสมาชิกสำเร็จ!</strong> ยินดีต้อนรับคุณ ${escapeHtml(fullName)} เข้าสู่ระบบสมาชิก`;
+                registerFormAlert.style.display = 'block';
+            }
+
+            if (registerSummary) {
+                const hobbiesText = checkedHobbies.length > 0 ? checkedHobbies.join(', ') : 'ไม่ได้ระบุ';
+                registerSummary.innerHTML = `
+                    <h3>ข้อมูลการสมัครสมาชิกของคุณ</h3>
+                    <ul class="register-summary-list">
+                        <li><strong>ชื่อ-นามสกุล:</strong> <span>${escapeHtml(fullName)}</span></li>
+                        <li><strong>อีเมล:</strong> <span>${escapeHtml(email)}</span></li>
+                        <li><strong>เบอร์โทรศัพท์:</strong> <span>${escapeHtml(phone)}</span></li>
+                        <li><strong>วันเดือนปีเกิด:</strong> <span>${escapeHtml(birthdate)}</span></li>
+                        <li><strong>เพศ:</strong> <span>${escapeHtml(gender)}</span></li>
+                        <li><strong>งานอดิเรก:</strong> <span>${escapeHtml(hobbiesText)}</span></li>
+                        <li><strong>ระดับการศึกษา:</strong> <span>${escapeHtml(education)}</span></li>
+                    </ul>
+                `;
+                registerSummary.style.display = 'block';
+                registerSummary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
+
+        registerForm.addEventListener('reset', () => {
+            if (registerFormAlert) {
+                registerFormAlert.style.display = 'none';
+                registerFormAlert.textContent = '';
+            }
+            if (registerSummary) {
+                registerSummary.style.display = 'none';
+                registerSummary.innerHTML = '';
+            }
+            if (regPasswordInput && togglePasswordBtn) {
+                regPasswordInput.type = 'password';
+                togglePasswordBtn.textContent = 'แสดง';
+            }
+        });
+    }
 });

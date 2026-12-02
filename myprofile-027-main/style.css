@@ -106,17 +106,19 @@ a {
     font-weight: 700;
     text-decoration: none;
     letter-spacing: -0.02em;
+    white-space: nowrap;
 }
 
 .nav-right {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 20px;
 }
 
 .navigation-links {
     display: flex;
-    gap: 24px;
+    align-items: center;
+    gap: 20px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -127,14 +129,32 @@ a {
     font-size: 0.93rem;
     font-weight: 500;
     text-decoration: none;
+    white-space: nowrap;
     transition: color 160ms ease;
 }
 
 .navigation-links a:hover,
 .navigation-links a:focus-visible,
+.navigation-links a.active,
 .site-footer a:hover,
 .site-footer a:focus-visible {
     color: var(--color-accent);
+}
+
+.navigation-links a.nav-register-link {
+    padding: 6px 14px;
+    border: 1px solid var(--color-accent);
+    border-radius: 20px;
+    color: var(--color-accent-dark);
+    font-weight: 600;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.navigation-links a.nav-register-link:hover,
+.navigation-links a.nav-register-link:focus-visible,
+.navigation-links a.nav-register-link.active {
+    background: var(--color-accent);
+    color: #ffffff;
 }
 
 /* 03 Dark Mode Toggle Button */
@@ -150,6 +170,7 @@ a {
     font-family: var(--font-body);
     font-size: 0.85rem;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
     box-shadow: 0 2px 6px var(--color-card-shadow);
     transition: all 180ms ease;
@@ -440,6 +461,7 @@ blockquote {
     font-family: var(--font-body);
     font-size: 0.88rem;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
     box-shadow: 0 2px 6px var(--color-card-shadow);
     transition: all 160ms ease;
@@ -633,7 +655,8 @@ blockquote {
     margin-bottom: 20px;
 }
 
-.form-group label {
+.form-group label,
+.form-group .group-label {
     font-size: 0.92rem;
     font-weight: 600;
     color: var(--color-ink);
@@ -643,8 +666,14 @@ blockquote {
     color: #ef4444;
 }
 
-.form-group input,
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
+.form-group select,
 .form-group textarea {
+    width: 100%;
     padding: 12px 16px;
     border: 1px solid var(--color-border);
     border-radius: 8px;
@@ -656,7 +685,12 @@ blockquote {
     transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
 
-.form-group input:focus,
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus,
+.form-group input[type="tel"]:focus,
+.form-group input[type="date"]:focus,
+.form-group select:focus,
 .form-group textarea:focus {
     outline: none;
     border-color: var(--color-accent);
@@ -664,6 +698,7 @@ blockquote {
 }
 
 .form-group input.input-error,
+.form-group select.input-error,
 .form-group textarea.input-error {
     border-color: #ef4444;
     background: var(--color-error-bg);
@@ -702,6 +737,184 @@ blockquote {
     background: var(--color-error-bg);
     color: var(--color-error-text);
     border: 1px solid var(--color-error-border);
+}
+
+/* ==========================================================================
+   Register Page & Member Form
+   ========================================================================== */
+.register-section {
+    padding-top: 48px;
+    padding-bottom: 84px;
+}
+
+.register-header {
+    margin-bottom: 28px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+    color: var(--color-accent);
+}
+
+.register-heading {
+    margin-bottom: 12px;
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    letter-spacing: -0.04em;
+    line-height: 1.25;
+}
+
+.register-subtitle {
+    max-width: 680px;
+    color: var(--color-muted);
+    margin-bottom: 0;
+}
+
+.register-form {
+    padding: 36px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    box-shadow: 0 10px 30px var(--color-card-shadow);
+}
+
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input-wrapper input {
+    padding-right: 76px;
+}
+
+.toggle-password-btn {
+    position: absolute;
+    right: 10px;
+    padding: 5px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-surface-alt);
+    color: var(--color-muted);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 160ms ease;
+}
+
+.toggle-password-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent-dark);
+}
+
+.option-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.option-group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.option-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-input-bg);
+    color: var(--color-ink);
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.option-item:hover {
+    border-color: var(--color-accent);
+}
+
+.option-item:has(input:checked) {
+    border-color: var(--color-accent);
+    background: var(--color-accent-light);
+    color: var(--color-accent-dark);
+}
+
+.option-item input[type="radio"],
+.option-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+}
+
+.register-actions {
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.button-reset {
+    min-width: 140px;
+    padding: 13px 24px;
+    font-size: 1rem;
+}
+
+.register-summary {
+    margin-top: 20px;
+    padding: 20px 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-surface-alt);
+    animation: fadeIn 220ms ease;
+}
+
+.register-summary h3 {
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    color: var(--color-ink);
+}
+
+.register-summary-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    font-size: 0.92rem;
+}
+
+.register-summary-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--color-muted);
+}
+
+.register-summary-list strong {
+    color: var(--color-ink);
+    min-width: 130px;
 }
 
 /* ==========================================================================
@@ -963,8 +1176,17 @@ blockquote {
         gap: 0;
     }
 
-    .contact-form {
+    .contact-form,
+    .register-form {
         padding: 24px 18px;
+    }
+
+    .register-actions {
+        flex-direction: column;
+    }
+
+    .register-actions .button {
+        width: 100%;
     }
 
     .modal-container {
